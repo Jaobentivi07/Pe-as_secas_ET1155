@@ -15,20 +15,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Pequeno easter egg no logo
-  const logo = document.querySelector('.logo');
-  if (logo) {
+ // Pequeno easter egg no logo
+const logo = document.querySelector('.logo');
+
+if (logo) {
     let clicks = 0;
+
     logo.addEventListener('click', (e) => {
-      // só conta se já estiver na home
-      if (window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/')) {
-        clicks++;
-        if (clicks === 5) {
-          alert('SECO SECO SECO\n\nVocê clicou demais no logo.\nIsso é gap de clique.');
-          clicks = 0;
+
+        const isHome = window.location.pathname.endsWith('index.html') ||
+                       window.location.pathname.endsWith('/');
+
+        if (isHome) {
+            e.preventDefault();
+
+            clicks++;
+
+            if (clicks >= 5) {
+                alert('SECO SECO SECO\n\nVocê clicou demais no logo.\nIsso é gap de clique.');
+                clicks = 0;
+            }
         }
-      }
     });
-  }
+}
 
   // Marca o link ativo conforme a seção (opcional, simples)
   const sections = document.querySelectorAll('section[id]');
